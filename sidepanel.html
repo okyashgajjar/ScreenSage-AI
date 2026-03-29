@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScreenSage AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="url(#grad)" stroke-width="2"/>
+            <path d="M8 12C8 9.79 9.79 8 12 8C14.21 8 16 9.79 16 12" stroke="url(#grad)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2" fill="url(#grad)"/>
+            <defs>
+              <linearGradient id="grad" x1="4" y1="4" x2="20" y2="20">
+                <stop stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ScreenSage</h1>
+          <span class="badge">AI</span>
+        </div>
+      </div>
+      <button id="clearChat" class="btn-icon" title="Clear conversation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Model Selector -->
+    <div class="model-selector">
+      <button class="model-btn active" data-model="nemotron">
+        <span class="model-dot nemotron"></span>
+        <span>Nemotron Nano 12B VL</span>
+      </button>
+      <button class="model-btn" data-model="gemma3">
+        <span class="model-dot gemma3"></span>
+        <span>Gemma 3 27B</span>
+      </button>
+    </div>
+
+    <!-- Screenshot Preview -->
+    <div id="screenshotPreview" class="screenshot-preview hidden">
+      <div class="screenshot-header">
+        <span class="screenshot-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          Screen Captured
+        </span>
+        <button id="removeScreenshot" class="btn-icon-sm" title="Remove screenshot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <img id="screenshotImage" src="" alt="Screenshot" />
+    </div>
+
+    <!-- Chat Area -->
+    <div id="chatArea" class="chat-area">
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="64" height="64" rx="16" stroke="url(#wg)" stroke-width="3" opacity="0.3"/>
+            <rect x="16" y="16" width="48" height="48" rx="12" stroke="url(#wg)" stroke-width="2.5"/>
+            <circle cx="30" cy="34" r="4" fill="url(#wg)"/>
+            <path d="M20 52L32 40L40 48L52 36L60 44V56C60 58.2091 58.2091 60 56 60H24C21.7909 60 20 58.2091 20 56V52Z" fill="url(#wg)" opacity="0.4"/>
+            <circle cx="56" cy="14" r="8" fill="#818cf8" opacity="0.8"/>
+            <path d="M53 14H59M56 11V17" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="wg" x1="8" y1="8" x2="72" y2="72">
+                <stop stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#c084fc"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2>What do you see?</h2>
+        <p>Capture your screen and ask me anything about it. I'll analyze the content and help you understand what's there.</p>
+        <div class="quick-actions">
+          <button class="quick-action" data-prompt="What's on my screen right now?">
+            <span>👁️</span> What's on screen?
+          </button>
+          <button class="quick-action" data-prompt="Summarize all the text content visible on the screen">
+            <span>📝</span> Summarize text
+          </button>
+          <button class="quick-action" data-prompt="Explain any code or technical content visible on the screen">
+            <span>💻</span> Explain code
+          </button>
+          <button class="quick-action" data-prompt="What actions can I take on this page?">
+            <span>🎯</span> Suggest actions
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-row">
+        <button id="captureBtn" class="capture-btn" title="Capture screen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span class="capture-status" id="captureStatus"></span>
+        </button>
+        <div class="input-wrapper">
+          <textarea id="userInput" placeholder="Ask about your screen..." rows="1"></textarea>
+        </div>
+        <button id="sendBtn" class="send-btn" title="Send message" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">
+        <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> new line · Click 📷 to capture screen first
+      </p>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
